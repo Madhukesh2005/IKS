@@ -19,9 +19,9 @@ Text Problem / Lilavati Riddle / Handwritten Photo
                        │
                        ▼
   Serverless Proxy (/api/solve.ts) — Groq-First AI
-  • Text & Riddles: openai/gpt-oss-120b → openai/gpt-oss-20b → qwen/qwen3.8-27b
-  • Vision OCR:     qwen/qwen3.8-27b (client-side 1024px JPEG compression)
-  • Optional Backup: Gemini (gemini-3.5-flash-lite) if Groq is unavailable
+  • Text & Riddles: Groq API (primary) with Google Gemini fallback
+  • Vision OCR:     a vision model (client-side 1024px JPEG compression)
+  • Optional Backup: Google Gemini if Groq is unavailable
   • Returns strict JSON: extracted problem, Sutra ID, numbers, intuition & history
                        │
                        ▼
@@ -69,7 +69,7 @@ Text Problem / Lilavati Riddle / Handwritten Photo
 | **Frontend** | React, TypeScript, Vite, Tailwind CSS, Lucide Icons |
 | **Math Core** | Deterministic TypeScript (`src/math.ts`) |
 | **Serverless API** | Vercel Functions (`api/solve.ts`) + Vite Dev Middleware (`vite.config.ts`) |
-| **AI Inference** | Groq API (`openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `qwen/qwen3.8-27b`) + optional Gemini (`gemini-3.5-flash-lite`) fallback |
+| **AI Inference** | Groq API (primary) with Google Gemini fallback |
 | **State & Storage** | React Hooks + Browser `localStorage` |
 
 ---
@@ -96,8 +96,8 @@ Text Problem / Lilavati Riddle / Handwritten Photo
 
 1. **Clone the repository and install dependencies:**
    ```bash
-   git clone [https://github.com/Madhukesh2005/ganita-ai.git](https://github.com/Madhukesh2005/ganita-ai.git)
-   cd ganita-ai
+   git clone [https://github.com/Madhukesh2005/IKS.git](https://github.com/Madhukesh2005/IKS.git)
+   cd IKS
    npm install
    ```
 
@@ -109,8 +109,6 @@ Text Problem / Lilavati Riddle / Handwritten Photo
 3. **Add your Groq API key inside `.env.local`:**
    ```env
    GROQ_API_KEY=your_groq_api_key_here
-   GROQ_MODEL=openai/gpt-oss-120b
-   GROQ_VISION_MODEL=qwen/qwen3.8-27b
 
    # Optional silent fallback if Groq is unavailable
    GEMINI_API_KEY=
@@ -135,8 +133,6 @@ Text Problem / Lilavati Riddle / Handwritten Photo
 2. Import the repository in the **Vercel Dashboard**.
 3. Configure **Project Settings → Environment Variables**:
    - `GROQ_API_KEY` — Your Groq Console API key
-   - `GROQ_MODEL` — `openai/gpt-oss-120b`
-   - `GROQ_VISION_MODEL` — `qwen/qwen3.8-27b`
    - `GEMINI_API_KEY` — *(Optional silent backup)*
 4. Click **Deploy**. Vercel automatically builds the Vite frontend and deploys `api/solve.ts` as a serverless endpoint.
 
